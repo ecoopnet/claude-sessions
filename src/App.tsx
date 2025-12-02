@@ -11,23 +11,22 @@ import { spawn } from 'child_process';
 export default function App() {
   const { exit } = useApp();
   const currentDir = process.cwd();
-  const [sessions, setSessions] = useState<Session[]>([]);
+  const [sessions, setSessions] = useState<Session[]>(() => {
+    // Load sessions immediately during initialization
+    const loadedSessions = loadSessions(currentDir);
+    return updateSessionStatuses(loadedSessions);
+  });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
 
   useEffect(() => {
-    // Load sessions on mount
-    const loadedSessions = loadSessions(currentDir);
-    const sessionsWithStatus = updateSessionStatuses(loadedSessions);
-    setSessions(sessionsWithStatus);
-
     // Refresh status every 3 seconds
     const interval = setInterval(() => {
       setSessions(prevSessions => updateSessionStatuses(prevSessions));
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [currentDir]);
+  }, []);
 
   useInput((input, key) => {
     if (input === 'q') {

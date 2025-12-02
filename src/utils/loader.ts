@@ -19,8 +19,9 @@ function extractTextFromContent(content: string | MessageContent[]): string {
 export function loadSessions(currentDir: string): Session[] {
   const homeDir = os.homedir();
   // Claude Codeのパスエンコーディング:
-  // /Users/mi/path -> -Users-mi-path
-  const encodedPath = currentDir.replace(/\//g, '-');
+  // / と . を - に置換
+  // /Users/mi/Work/jp.marginalgains/path -> -Users-mi-Work-jp-marginalgains-path
+  const encodedPath = currentDir.replace(/[/.]/g, '-');
   const projectDir = path.join(homeDir, '.claude', 'projects', encodedPath);
 
   if (!fs.existsSync(projectDir)) {

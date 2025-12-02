@@ -11,7 +11,12 @@
     "typecheck": "tsc --noEmit",
     "start": "tsx src/index.tsx"
   },
-  "keywords": ["claude", "cli", "tui", "sessions"],
+  "keywords": [
+    "claude",
+    "cli",
+    "tui",
+    "sessions"
+  ],
   "author": "",
   "license": "ISC",
   "type": "module",
