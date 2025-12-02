@@ -18,7 +18,9 @@ function extractTextFromContent(content: string | MessageContent[]): string {
 
 export function loadSessions(currentDir: string): Session[] {
   const homeDir = os.homedir();
-  const encodedPath = currentDir.replace(/\//g, '-').replace(/^-/, '');
+  // Claude Codeのパスエンコーディング:
+  // /Users/mi/path -> -Users-mi-path
+  const encodedPath = currentDir.replace(/\//g, '-');
   const projectDir = path.join(homeDir, '.claude', 'projects', encodedPath);
 
   if (!fs.existsSync(projectDir)) {
@@ -59,14 +61,16 @@ export function loadSessions(currentDir: string): Session[] {
           lastTimestamp = new Date(data.timestamp);
         }
 
-        if (data.message?.role === 'user' && data.message.content) {
+        // type: "user" のエントリ
+        if (data.type === 'user' && data.message?.content) {
           const text = extractTextFromContent(data.message.content);
           if (text) {
             lastUserMessage = text.slice(0, 100);
           }
         }
 
-        if (data.message?.role === 'assistant' && data.message.content) {
+        // type: "assistant" のエントリ
+        if (data.type === 'assistant' && data.message?.content) {
           const text = extractTextFromContent(data.message.content);
           if (text) {
             lastAssistantMessage = text.slice(0, 100);
