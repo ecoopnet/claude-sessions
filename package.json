@@ -1,0 +1,28 @@
+{
+  "name": "claude-sessions",
+  "version": "1.0.0",
+  "description": "Claude Code session manager TUI",
+  "bin": {
+    "claude-sessions": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.tsx",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx src/index.tsx"
+  },
+  "keywords": ["claude", "cli", "tui", "sessions"],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "ink": "^6.5.1",
+    "react": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
